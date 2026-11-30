@@ -41,6 +41,7 @@ You control the environment, the data, and the testing scenarios.
 - [Performance Test Data](#performance-test-data)
 - [Performance Engineering Case Studies](#performance-engineering-case-studies)
 - [Testing](#testing)
+- [Technical QA Learning Platform](#technical-qa-learning-platform)
 - [Project Status](#project-status)
 - [Contributing](#contributing)
 - [License](#license)
@@ -631,6 +632,27 @@ main branch and pushes to main.
 
 The current CI status is displayed at the top
 of this README.
+
+## Technical QA Learning Platform
+
+QA Playground is being extended with an interactive
+frontend designed to support technical QA education
+and practical investigation exercises.
+
+The frontend is currently under active development.
+
+Planned capabilities include:
+
+- Structured learning paths
+- Guided technical learning sessions
+- Practical QA challenges
+- Backend and database investigation
+- Intentionally introduced defects in isolated environments
+- Performance engineering exercises
+- Local learning progress tracking
+
+For frontend development instructions, see the
+[Frontend README](frontend/README.md).
 
 ## Project Status
 
