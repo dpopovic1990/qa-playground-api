@@ -1,0 +1,26 @@
+{
+    "id": "understanding-rest-apis",
+    "pathId": "api-testing",
+    "title": "Understanding REST APIs",
+    "description": "Learn how clients communicate with backend systems and why a successful HTTP response is only one part of API testing.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 30,
+    "order": 1,
+    "tags": [
+        "REST API",
+        "HTTP",
+        "Swagger",
+        "Manual Testing"
+    ],
+    "prerequisites": [
+        "Basic understanding of software testing",
+        "Running QA Playground API environment"
+    ],
+    "objectives": [
+        "Understand client-server communication",
+        "Identify the main components of an HTTP request",
+        "Interpret HTTP responses and status codes",
+        "Distinguish transport success from business correctness",
+        "Collect evidence from API testing"
+    ]
+}

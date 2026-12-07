@@ -654,6 +654,23 @@ Planned capabilities include:
 For frontend development instructions, see the
 [Frontend README](frontend/README.md).
 
+### Currently Available
+
+- Interactive learning portal
+- Four structured learning paths
+- Understanding REST APIs learning session
+- Practical API testing exercises
+- Investigation hints and detailed solutions
+- Automated learning content validation
+
+### Contributing Educational Content
+
+New learning sessions can be added using Markdown
+and JSON metadata without modifying React components.
+
+See the [Learning Content Contribution Guide](frontend/src/content/learning/README.md)
+for instructions.
+
 ## Project Status
 
 This project is under active development.

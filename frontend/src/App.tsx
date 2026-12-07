@@ -14,6 +14,8 @@ import PerformanceLabPage from './pages/PerformanceLabPage'
 import ProgressPage from './pages/ProgressPage'
 import ResourcesPage from './pages/ResourcesPage'
 import NotFoundPage from './pages/NotFoundPage'
+import LearningPathPage from './pages/LearningPathPage'
+import LessonPage from './pages/LessonPage'
 
 export default function App() {
   return (
@@ -27,6 +29,16 @@ export default function App() {
           <Route
             path="learning"
             element={<LearningPathsPage />}
+          />
+
+          <Route
+            path="learning/:pathId"
+            element={<LearningPathPage />}
+          />
+
+          <Route
+            path="learning/:pathId/:lessonId"
+            element={<LessonPage />}
           />
 
           <Route
