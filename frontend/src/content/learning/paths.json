@@ -1,0 +1,30 @@
+[
+    {
+        "id": "api-testing",
+        "title": "API Testing Fundamentals",
+        "description": "Understand REST APIs, HTTP communication, request validation, and practical API test design.",
+        "difficulty": "beginner",
+        "order": 1
+    },
+    {
+        "id": "backend-database",
+        "title": "Backend & Database Testing",
+        "description": "Explore backend architecture, SQL queries, database constraints, business logic, and data integrity.",
+        "difficulty": "intermediate",
+        "order": 2
+    },
+    {
+        "id": "technical-investigation",
+        "title": "Technical Investigation",
+        "description": "Investigate unexpected behavior, reproduce defects, collect evidence, and identify potential root causes.",
+        "difficulty": "intermediate",
+        "order": 3
+    },
+    {
+        "id": "performance-engineering",
+        "title": "Performance Engineering",
+        "description": "Analyze backend performance, SQL execution plans, database indexes, pagination, and system bottlenecks.",
+        "difficulty": "advanced",
+        "order": 4
+    }
+]

@@ -1,6 +1,9 @@
 import PageHeader from '../components/ui/PageHeader'
 import ModuleCard from '../components/ui/ModuleCard'
 import { navigationItems } from '../config/navigation'
+import {
+    getLessons,
+} from '../services/learningContent.service'
 
 const learningModules = navigationItems.filter(
     (item) =>
@@ -10,6 +13,14 @@ const learningModules = navigationItems.filter(
 )
 
 export default function DashboardPage() {
+    const lessonCount = getLessons().length
+
+    const learningStatus =
+        lessonCount === 0
+            ? 'Coming soon'
+            : `${lessonCount} ${lessonCount === 1 ? 'lesson' : 'lessons'
+            } available`
+
     return (
         <div>
 
@@ -32,6 +43,11 @@ export default function DashboardPage() {
                         description={module.description}
                         path={module.path}
                         icon={module.icon}
+                        status={
+                            module.path === '/learning'
+                                ? learningStatus
+                                : 'Coming soon'
+                        }
                     />
                 ))}
             </section>

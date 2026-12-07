@@ -8,8 +8,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "prebuild": "npm test",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/learning-content.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

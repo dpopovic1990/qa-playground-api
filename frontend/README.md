@@ -63,6 +63,46 @@ Check dependencies:
 npm audit
 ```
 
+### Learning Content Validation
+
+Run the automated learning content validation tests:
+
+```bash
+npm test
+```
+
+The content validator checks:
+
+- Required metadata fields
+- Valid difficulty levels
+- Unique learning path IDs
+- Unique lesson IDs within each learning path
+- Unique ordering
+- Valid learning path references
+- Positive estimated lesson duration
+- Required Markdown files
+- Non-empty educational content
+- Directory and metadata consistency
+
+Content validation is automatically executed before
+every production build through the npm prebuild
+lifecycle script.
+
+### Continuous Integration
+
+Frontend quality checks are executed through a
+dedicated GitHub Actions workflow.
+
+The workflow validates:
+
+- Dependency installation
+- Static analysis
+- Learning content integrity
+- TypeScript compilation
+- Production build
+- Dependency security audit
+```
+
 ## Project Structure
 
 | Directory | Responsibility |
@@ -86,6 +126,17 @@ Implemented:
 - Reusable UI components
 - Custom visual identity
 - Not found page
+- Content-driven learning architecture
+- Automatic learning content discovery
+- Four structured learning paths
+- First complete educational lesson
+- Dynamic learning path and lesson routes
+- Reusable Markdown renderer
+- Learning objectives and prerequisites
+- Lesson, Tasks, Hints and Solution sections
+- Content metadata validation
+- 12 automated content validation tests
+- Frontend CI workflow
 
 Planned:
 

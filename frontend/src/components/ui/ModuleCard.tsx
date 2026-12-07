@@ -7,6 +7,7 @@ interface ModuleCardProps {
     description: string
     path: string
     icon: LucideIcon
+    status?: string
 }
 
 export default function ModuleCard({
@@ -14,6 +15,7 @@ export default function ModuleCard({
     description,
     path,
     icon: Icon,
+    status = 'Coming soon',
 }: ModuleCardProps) {
     return (
         <Link
@@ -51,9 +53,13 @@ export default function ModuleCard({
                 {description}
             </p>
 
-            <span className="rounded-full bg-slate-800
-                       px-3 py-1 text-xs text-slate-300">
-                Coming soon
+            <span
+                className={`rounded-full px-3 py-1 text-xs ${status === 'Coming soon'
+                        ? 'bg-slate-800 text-slate-300'
+                        : 'bg-teal-400/10 text-teal-300'
+                    }`}
+            >
+                {status}
             </span>
 
         </Link>
