@@ -101,7 +101,6 @@ The workflow validates:
 - TypeScript compilation
 - Production build
 - Dependency security audit
-```
 
 ## Project Structure
 
