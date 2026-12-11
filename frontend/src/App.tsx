@@ -1,3 +1,5 @@
+import { lazy } from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -7,15 +9,39 @@ import {
 import AppLayout from './components/layout/AppLayout'
 
 import DashboardPage from './pages/DashboardPage'
-import LearningPathsPage from './pages/LearningPathsPage'
-import ChallengesPage from './pages/ChallengesPage'
-import BugLabPage from './pages/BugLabPage'
-import PerformanceLabPage from './pages/PerformanceLabPage'
-import ProgressPage from './pages/ProgressPage'
-import ResourcesPage from './pages/ResourcesPage'
 import NotFoundPage from './pages/NotFoundPage'
-import LearningPathPage from './pages/LearningPathPage'
-import LessonPage from './pages/LessonPage'
+
+const LearningPathsPage = lazy(
+  () => import('./pages/LearningPathsPage')
+)
+
+const LearningPathPage = lazy(
+  () => import('./pages/LearningPathPage')
+)
+
+const LessonPage = lazy(
+  () => import('./pages/LessonPage')
+)
+
+const ChallengesPage = lazy(
+  () => import('./pages/ChallengesPage')
+)
+
+const BugLabPage = lazy(
+  () => import('./pages/BugLabPage')
+)
+
+const PerformanceLabPage = lazy(
+  () => import('./pages/PerformanceLabPage')
+)
+
+const ProgressPage = lazy(
+  () => import('./pages/ProgressPage')
+)
+
+const ResourcesPage = lazy(
+  () => import('./pages/ResourcesPage')
+)
 
 export default function App() {
   return (

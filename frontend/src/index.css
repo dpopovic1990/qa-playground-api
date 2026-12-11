@@ -173,3 +173,97 @@ body {
   height: auto;
   border-radius: 0.5rem;
 }
+
+/* Interactive learning code blocks */
+
+.learning-code-block {
+  margin: 1.25rem 0;
+  overflow: hidden;
+  border: 1px solid #263449;
+  border-radius: 0.75rem;
+  background: #080f1c;
+}
+
+.learning-markdown .learning-code-block pre {
+  margin: 0;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  background: transparent;
+}
+
+.learning-code-block pre:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: -2px;
+}
+
+.learning-markdown .learning-code-block code.hljs {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.learning-code-block .hljs-comment,
+.learning-code-block .hljs-quote {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.learning-code-block .hljs-keyword,
+.learning-code-block .hljs-selector-tag,
+.learning-code-block .hljs-meta {
+  color: #c084fc;
+}
+
+.learning-code-block .hljs-string,
+.learning-code-block .hljs-regexp {
+  color: #86efac;
+}
+
+.learning-code-block .hljs-number,
+.learning-code-block .hljs-literal {
+  color: #fbbf24;
+}
+
+.learning-code-block .hljs-attr,
+.learning-code-block .hljs-attribute,
+.learning-code-block .hljs-property {
+  color: #93c5fd;
+}
+
+.learning-code-block .hljs-title,
+.learning-code-block .hljs-function,
+.learning-code-block .hljs-built_in {
+  color: #5eead4;
+}
+
+.learning-code-block .hljs-type,
+.learning-code-block .hljs-class {
+  color: #f9a8d4;
+}
+
+.learning-code-block .hljs-variable,
+.learning-code-block .hljs-template-variable {
+  color: #fdba74;
+}
+
+.learning-code-block .hljs-tag,
+.learning-code-block .hljs-name {
+  color: #67e8f9;
+}
+
+.learning-code-block .hljs-punctuation,
+.learning-code-block .hljs-operator {
+  color: #cbd5e1;
+}
+
+.learning-code-block .hljs-symbol,
+.learning-code-block .hljs-bullet {
+  color: #fcd34d;
+}

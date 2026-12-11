@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 
 import Header from './Header'
 import Sidebar from './Sidebar'
+import PageLoader from '../ui/PageLoader'
 
 export default function AppLayout() {
     const [menuOpen, setMenuOpen] = useState(false)
@@ -48,7 +49,9 @@ export default function AppLayout() {
                        sm:p-6 lg:p-8"
                     >
                         <div className="mx-auto max-w-7xl">
-                            <Outlet />
+                            <Suspense fallback={<PageLoader />}>
+                                <Outlet />
+                            </Suspense>
                         </div>
                     </main>
 

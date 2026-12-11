@@ -41,7 +41,7 @@ jobs:
       - name: Run static analysis
         run: npm run lint
 
-      - name: Build frontend and validate learning content
+      - name: Run automated tests and build frontend
         run: npm run build
 
       - name: Audit dependencies

@@ -14,8 +14,6 @@ const difficulties = [
 
 const requiredMarkdownFiles = [
     'lesson.md',
-    'tasks.md',
-    'hints.md',
     'solution.md',
 ]
 
@@ -108,6 +106,206 @@ function validateCommonFields(item, label, errors) {
 
     if (!isPositiveInteger(item.order)) {
         errors.push(`${label}: invalid order`)
+    }
+}
+
+function validateContentItems(
+    items,
+    directory,
+    label,
+    errors,
+    collectionName,
+    itemName
+) {
+    if (!Array.isArray(items) || items.length === 0) {
+        errors.push(
+            `${label}: ${collectionName} must be a non-empty array`
+        )
+        return
+    }
+
+    const itemIds = new Set()
+    const itemOrders = new Set()
+    const expectedFiles = new Set()
+
+    const contentDirectory = path.join(
+        directory,
+        collectionName
+    )
+
+    for (const item of items) {
+        if (!isObject(item)) {
+            errors.push(
+                `${label}: invalid ${itemName} object`
+            )
+            continue
+        }
+
+        const itemLabel =
+            `${label}, ${itemName} ${item.id}`
+
+        const validId = isValidId(item.id)
+
+        if (!validId) {
+            errors.push(
+                `${itemLabel}: invalid ${itemName} id`
+            )
+        }
+
+        if (!isNonEmptyString(item.title)) {
+            errors.push(
+                `${itemLabel}: ${itemName} title must be a non-empty string`
+            )
+        }
+
+        if (!isPositiveInteger(item.order)) {
+            errors.push(
+                `${itemLabel}: invalid ${itemName} order`
+            )
+        }
+
+        if (itemIds.has(item.id)) {
+            errors.push(
+                `${itemLabel}: duplicate ${itemName} id`
+            )
+        }
+
+        if (itemOrders.has(item.order)) {
+            errors.push(
+                `${itemLabel}: duplicate ${itemName} order`
+            )
+        }
+
+        itemIds.add(item.id)
+        itemOrders.add(item.order)
+
+        if (!validId) {
+            continue
+        }
+
+        const fileName = `${item.id}.md`
+
+        expectedFiles.add(fileName)
+
+        const filePath = path.join(
+            contentDirectory,
+            fileName
+        )
+
+        if (!fs.existsSync(filePath)) {
+            errors.push(
+                `${itemLabel}: missing ${itemName} file ${fileName}`
+            )
+            continue
+        }
+
+        if (!fs.statSync(filePath).isFile()) {
+            errors.push(
+                `${itemLabel}: ${itemName} content is not a file`
+            )
+            continue
+        }
+
+        const content = fs.readFileSync(
+            filePath,
+            'utf8'
+        )
+
+        if (!content.trim()) {
+            errors.push(
+                `${itemLabel}: empty ${itemName} content`
+            )
+        }
+    }
+
+    if (
+        !fs.existsSync(contentDirectory) ||
+        !fs.statSync(contentDirectory).isDirectory()
+    ) {
+        errors.push(
+            `${label}: missing ${collectionName} directory`
+        )
+        return
+    }
+
+    for (const entry of fs.readdirSync(
+        contentDirectory,
+        { withFileTypes: true }
+    )) {
+        if (
+            entry.isFile() &&
+            entry.name.endsWith('.md') &&
+            !expectedFiles.has(entry.name)
+        ) {
+            errors.push(
+                `${label}: orphan ${itemName} file ${entry.name}`
+            )
+        }
+    }
+}
+
+function validateTasks(
+    lesson,
+    directory,
+    label,
+    errors
+) {
+    validateContentItems(
+        lesson.tasks,
+        directory,
+        label,
+        errors,
+        'tasks',
+        'task'
+    )
+}
+
+
+function validateHints(
+    lesson,
+    directory,
+    label,
+    errors
+) {
+    validateContentItems(
+        lesson.hints,
+        directory,
+        label,
+        errors,
+        'hints',
+        'hint'
+    )
+}
+
+function validateReflection(
+    lesson,
+    directory,
+    label,
+    errors
+) {
+    validateContentItems(
+        lesson.reflection,
+        directory,
+        label,
+        errors,
+        'reflection',
+        'reflection question'
+    )
+
+    if (!Array.isArray(lesson.reflection)) {
+        return
+    }
+
+    for (const question of lesson.reflection) {
+        if (!isObject(question)) {
+            continue
+        }
+
+        if (!isNonEmptyString(question.question)) {
+            errors.push(
+                `${label}, reflection question ${question.id}: question must be a non-empty string`
+            )
+        }
     }
 }
 
@@ -232,6 +430,27 @@ export function validateLearningContent(
         }
 
         const directory = path.dirname(metadataFile)
+
+        validateTasks(
+            lesson,
+            directory,
+            label,
+            errors
+        )
+
+        validateHints(
+            lesson,
+            directory,
+            label,
+            errors
+        )
+
+        validateReflection(
+            lesson,
+            directory,
+            label,
+            errors
+        )
 
         const relativeDirectory = path.relative(
             contentRoot,
