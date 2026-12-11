@@ -48,15 +48,37 @@ function loadLessons(): LearningLesson[] {
 
             return {
                 ...metadata,
+
+                practicalTasks: [...metadata.tasks]
+                    .sort((a, b) => a.order - b.order)
+                    .map((task) => ({
+                        ...task,
+                        content: getMarkdownContent(
+                            `${directory}/tasks/${task.id}.md`
+                        ),
+                    })),
+
+                investigationHints: [...metadata.hints]
+                    .sort((a, b) => a.order - b.order)
+                    .map((hint) => ({
+                        ...hint,
+                        content: getMarkdownContent(
+                            `${directory}/hints/${hint.id}.md`
+                        ),
+                    })),
+
+                reflectionQuestions: [...metadata.reflection]
+                    .sort((a, b) => a.order - b.order)
+                    .map((question) => ({
+                        ...question,
+                        content: getMarkdownContent(
+                            `${directory}/reflection/${question.id}.md`
+                        ),
+                    })),
+
                 content: {
                     lesson: getMarkdownContent(
                         `${directory}/lesson.md`
-                    ),
-                    tasks: getMarkdownContent(
-                        `${directory}/tasks.md`
-                    ),
-                    hints: getMarkdownContent(
-                        `${directory}/hints.md`
                     ),
                     solution: getMarkdownContent(
                         `${directory}/solution.md`

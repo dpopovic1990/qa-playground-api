@@ -4,7 +4,7 @@
     "title": "Understanding REST APIs",
     "description": "Learn how clients communicate with backend systems and why a successful HTTP response is only one part of API testing.",
     "difficulty": "beginner",
-    "estimatedMinutes": 30,
+    "estimatedMinutes": 60,
     "order": 1,
     "tags": [
         "REST API",
@@ -22,5 +22,91 @@
         "Interpret HTTP responses and status codes",
         "Distinguish transport success from business correctness",
         "Collect evidence from API testing"
+    ],
+    "tasks": [
+        {
+            "id": "verify-application-availability",
+            "title": "Verify Application Availability",
+            "order": 1
+        },
+        {
+            "id": "explore-available-resources",
+            "title": "Explore Available Resources",
+            "order": 2
+        },
+        {
+            "id": "retrieve-users",
+            "title": "Retrieve Users",
+            "order": 3
+        },
+        {
+            "id": "investigate-unknown-endpoint",
+            "title": "Investigate an Unknown Endpoint",
+            "order": 4
+        },
+        {
+            "id": "investigate-unsupported-method",
+            "title": "Investigate an Unsupported Method",
+            "order": 5
+        },
+        {
+            "id": "document-findings",
+            "title": "Document Your Findings",
+            "order": 6
+        }
+    ],
+    "hints": [
+        {
+            "id": "application-availability",
+            "title": "Application Availability",
+            "order": 1
+        },
+        {
+            "id": "response-validation",
+            "title": "Response Validation",
+            "order": 2
+        },
+        {
+            "id": "http-methods",
+            "title": "HTTP Methods",
+            "order": 3
+        },
+        {
+            "id": "technical-evidence",
+            "title": "Technical Evidence",
+            "order": 4
+        }
+    ],
+    "reflection": [
+        {
+            "id": "http-success",
+            "title": "HTTP Success vs. Business Correctness",
+            "question": "Why does receiving HTTP 200 not necessarily prove that the application behaves correctly?",
+            "order": 1
+        },
+        {
+            "id": "technical-verification",
+            "title": "Technical Verification",
+            "question": "What additional checks would you perform after receiving a successful API response?",
+            "order": 2
+        },
+        {
+            "id": "application-availability",
+            "title": "Application Availability",
+            "question": "What does a successful health check prove, and what remains unverified?",
+            "order": 3
+        },
+        {
+            "id": "observation-vs-conclusion",
+            "title": "Observation vs. Conclusion",
+            "question": "What is the difference between a technical observation and an investigation conclusion?",
+            "order": 4
+        },
+        {
+            "id": "investigation-strategy",
+            "title": "Investigation Strategy",
+            "question": "How would you investigate an API response that differs from your expectations?",
+            "order": 5
+        }
     ]
 }

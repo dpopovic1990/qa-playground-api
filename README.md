@@ -1,6 +1,7 @@
 # QA Playground API
 
-![CI](https://github.com/dpopovic1990/qa-playground-api/actions/workflows/ci.yml/badge.svg?branch=main)
+![Backend CI](https://github.com/dpopovic1990/qa-playground-api/actions/workflows/ci.yml/badge.svg?branch=main)
+![Frontend CI](https://github.com/dpopovic1990/qa-playground-api/actions/workflows/frontend-ci.yml/badge.svg?branch=main)
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
@@ -9,6 +10,9 @@
 A self-hosted REST API playground designed for QA engineers,
 test automation practice, backend exploration, and performance
 engineering.
+
+The repository also includes an interactive technical QA learning
+frontend with guided exercises, investigation notes and reflection.
 
 Build automation frameworks, experiment with testing tools,
 investigate backend behavior, and practice performance testing
@@ -95,6 +99,14 @@ You control the environment, the data, and the testing scenarios.
 - Local and Docker-based test execution
 - GitHub Actions CI pipeline
 
+### Technical QA Learning
+
+- Content-driven learning paths and guided lessons
+- Interactive practical tasks and progressive hints
+- Investigation notes and Markdown summary export
+- Knowledge reflection and reference explanations
+- Dynamic lesson navigation and copyable code examples
+
 ### Performance Engineering
 
 - Configurable Small, Medium, and Large datasets
@@ -113,6 +125,8 @@ You control the environment, the data, and the testing scenarios.
 - JavaScript
 - Supertest
 - Node.js Test Runner
+- React, TypeScript, Vite, Tailwind CSS and React Router (frontend)
+- Oxlint (frontend static analysis)
 
 ## Architecture
 
@@ -624,52 +638,77 @@ Run integration tests:
 npm test
 ```
 
+### Frontend Tests
+
+From the repository root:
+
+```bash
+cd frontend
+npm ci
+npm test
+npm run build
+npm run lint
+npm audit
+```
+
+The frontend suite contains 103 automated tests: 54 content validation
+and 49 utility unit tests (19 investigation notes, 12 lesson navigation,
+18 knowledge reflection). The production build runs the tests automatically
+through `prebuild` before TypeScript compilation and Vite bundling.
+Browser interactions are not yet covered by automated end-to-end tests.
+
 ### Continuous Integration
 
-GitHub Actions automatically executes Docker-based
-integration tests for pull requests targeting the
-main branch and pushes to main.
-
-The current CI status is displayed at the top
-of this README.
+GitHub Actions runs separate backend and frontend workflows on pull
+requests targeting main and pushes to main. Backend CI runs Docker
+integration tests; frontend CI installs dependencies, runs lint, tests,
+TypeScript compilation, production build and a dependency audit with a
+high-severity failure threshold. Both workflow badges appear above.
 
 ## Technical QA Learning Platform
 
-QA Playground is being extended with an interactive
-frontend designed to support technical QA education
-and practical investigation exercises.
-
-The frontend is currently under active development.
-
-Planned capabilities include:
-
-- Structured learning paths
-- Guided technical learning sessions
-- Practical QA challenges
-- Backend and database investigation
-- Intentionally introduced defects in isolated environments
-- Performance engineering exercises
-- Local learning progress tracking
-
-For frontend development instructions, see the
-[Frontend README](frontend/README.md).
+The interactive frontend helps QA engineers develop technical reasoning
+through guided learning, practical API testing and evidence-based investigation.
 
 ### Currently Available
 
-- Interactive learning portal
-- Four structured learning paths
-- Understanding REST APIs learning session
-- Practical API testing exercises
-- Investigation hints and detailed solutions
-- Automated learning content validation
+- Four structured learning paths, with one implemented lesson: Understanding REST APIs
+- Six lesson sections: Overview, Lesson, Tasks, Hints, Solution and Reflection
+- Copyable code blocks and syntax highlighting
+- Interactive task completion and sequential hint reveal
+- Per-task investigation notes and Markdown summary export
+- Open-ended reflection questions and independently revealable reference explanations
+- Dynamic previous/next lesson navigation based on metadata order
+- Automated content validation and utility unit tests
+- Route-based code splitting
+
+### Start the Learning Frontend
+
+Start the API using the Quick Start instructions above. In a separate
+terminal, from the repository root, run:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. Node.js 24 and npm are required for the
+frontend; it is currently started separately from the Docker API environment.
+
+### Current Limitations
+
+Learning progress, investigation notes and reflection answers are held
+in memory for the current lesson session. Refreshing or leaving a lesson
+resets this state. Copy summaries before leaving. Reflection answers are
+not automatically graded. Only one lesson is currently available, so
+previous/next browser navigation will be verified when more lessons exist.
 
 ### Contributing Educational Content
 
-New learning sessions can be added using Markdown
-and JSON metadata without modifying React components.
-
-See the [Learning Content Contribution Guide](frontend/src/content/learning/README.md)
-for instructions.
+New lessons can be added using Markdown and JSON metadata without
+modifying React components. See the [Frontend README](frontend/README.md)
+and [Learning Content Contribution Guide](frontend/src/content/learning/README.md).
 
 ## Project Status
 
@@ -697,9 +736,16 @@ This project is under active development.
 - [x] Optimized bulk data generation
 - [x] Controlled dataset reset
 - [x] Performance engineering case studies
+- [x] Interactive technical QA learning frontend
+- [x] Structured tasks, hints and knowledge reflection
+- [x] Investigation workspace and lesson navigation
+- [x] Frontend content validation, unit tests and CI
 
 ### Roadmap
 
+- [ ] Persistent local learning progress and progress dashboard
+- [ ] Additional learning sessions, Bug Lab and Performance Lab
+- [ ] Frontend Docker integration and browser E2E tests
 - [ ] Standalone k6 performance testing framework
 - [ ] Controlled HTTP performance benchmarks
 - [ ] Database connection pool saturation scenarios
